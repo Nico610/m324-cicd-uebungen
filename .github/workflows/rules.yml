@@ -1,0 +1,22 @@
+name: Rules
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.job }}"
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.job }}"
+
+  deployment:
+    needs: test
+    if: github.ref_name == 'deployment'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.job }}"

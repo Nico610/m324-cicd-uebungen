@@ -1,0 +1,12 @@
+name: Variables
+
+on: [push]
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Repository $GITHUB_REPOSITORY"
+      - run: echo "Branch $GITHUB_REF_NAME"
+      - run: echo "Workflow $GITHUB_WORKFLOW"
+      - run: echo "Job $GITHUB_JOB"
