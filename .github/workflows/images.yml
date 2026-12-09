@@ -1,0 +1,24 @@
+name: Images
+
+on: [push]
+
+jobs:
+  hi_alpine:
+    runs-on: ubuntu-latest
+    container: alpine
+    steps:
+      - run: echo "Hi from alpine"
+      - run: cat /etc/os-release
+
+  hi_busybox:
+    runs-on: ubuntu-latest
+    container: busybox
+    steps:
+      - run: echo "Hi from busybox"
+      - run: uname -a
+
+  hi_default:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hi from ubuntu-latest runner"
+      - run: cat /etc/os-release
